@@ -19,11 +19,13 @@ namespace Task2
 Люди, которые не поместились, остаются ждать следующего автобуса.
 
 Использовать механизм потоков и событий.*/
-    public class Buss
+    public class Buss: IHaveEndStop
     {
         public int Number { get; set; }
         public int Capacity { get; set; }
         public List<Person> PeopleInTheBuss { get; set; }
+        public Queue<IBussStopName> BussStops { get; set; }
+        public IHaveEndStop EndStop { get; set; }
 
         public Buss(int number , int capacity)
         {
@@ -58,7 +60,15 @@ namespace Task2
             return people;
         }
 
+        public void Stop()
+        {
+            throw new NotImplementedException();
+        }
 
+        public void GoToNextBussStop()
+        {
+            
+        }
 
     }
 }

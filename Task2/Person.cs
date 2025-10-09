@@ -37,23 +37,25 @@
     
     public class Person
     {
+        private static Random r = new Random();
         public string Name { get; set; }
-        public string BussStopToLeave { get; set; }
+        public IBussStopName BussStopToEnter { get; set; }
+        public IBussStopName BussStopToLeave { get; set; }
+
         public Person()
         {
             var values = Enum.GetValues(typeof(Names));
-            var r = new Random();
             Name = values.GetValue(r.Next(values.Length))!.ToString()!;
-            BussStopToLeave = string.Empty;//to do later
+            //BussStopToLeave = //to do
 
         }
 
-        public Person(string bussStop)
+        public Person(IBussStopName bussStopEnter, IBussStopName bussStopLeave)
         {
             var values = Enum.GetValues(typeof(Names));
-            var r = new Random();
             Name = values.GetValue(r.Next(values.Length))!.ToString()!;
-            BussStopToLeave = bussStop; //to do later
+            BussStopToEnter = bussStopEnter;
+            if (bussStopE)
         }
 
     }
