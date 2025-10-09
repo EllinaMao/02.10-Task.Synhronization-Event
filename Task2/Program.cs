@@ -23,15 +23,24 @@
 Модифікуйте додаток, зробивши зупинку не кінцевою. Це означає, що автобус може приїхати на зупинку з якоюсь кількістю пасажирів на борту.*/
         static void Main(string[] args)
         {
-            Person p = new Person();
-            Console.WriteLine(p.Name);
-            Bus buss = new Bus(175 , 5);
-            buss.NewPersonEntered(new Person());
-            var queque = new Queue<Person>();
-            for (int i = 0; i < 10; i++)
+            Bus bus = new Bus(175, 4);
+            BusStop stop = new BusStop("Центральная");
+
+            // добавляем людей
+            stop.People.AddRange(new[]
             {
-                queque.Enqueue(new Person());
-            }
+    new Person("Анна", 175),
+    new Person("Иван", 175),
+    new Person("Павел", 200),
+    new Person("Ольга", 175)
+});
+
+            // подписываем остановку на событие автобуса
+            bus.StopReached += stop.OnBusArrived;
+
+            // вызываем прибытие
+            bus.ArriveAtStop(stop);
+
 
         }
     }
