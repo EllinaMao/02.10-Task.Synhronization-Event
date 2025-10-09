@@ -6,17 +6,26 @@ using System.Threading.Tasks;
 
 namespace Task2
 {
-    public class BusStop : EventArgs, IBusStopName
+    public class BusStop : IBusStopName
     {
-         public string Name { get; }
+        private readonly Random r = new Random();
+        public string Name { get; }
         public List<Person> People { get; set; }
+        public bool IsLastStop { get; set; }
 
-        public BusStop(string name)
+        public BusStop(string name, bool isLastStop = false)
         {
             Name = name;
             People = new List<Person>();
+            IsLastStop = isLastStop;
         }
 
+        public void PeopleComing(int? bus = null)
+        {
+            int count = r.Next(1, 4);
+            for (int i = 0; i < count; i++)
+                People.Add(new Person(bus));
+        }
         public void OnBusArrived(object? sender, BusStopEventArgs e)
         {
             if (sender is Bus bus)
@@ -25,14 +34,14 @@ namespace Task2
 
         public void BussArrived(Bus bus)
         {
-            Console.WriteLine($"🚌 Автобус {bus.Number} прибыл на остановку {Name}");
+            var people = People.Where(p => p.DesiredBusNumber == bus.Number).ToList();
+            Console.WriteLine($"{Name}: людей на остановке — {People.Count} (ждут {bus.Number}: {people.Count})");
 
-            var readyToBoard = People.Where(p => p.DesiredBusNumber == bus.Number).ToList();
-
-            foreach (var person in readyToBoard)
+            foreach (var person in people)
             {
                 if (bus.NewPersonEntered(person))
                 {
+                    Console.WriteLine($"{person.Name} сел в автобус {bus.Number}");
                     People.Remove(person);
                 }
                 else
@@ -48,4 +57,3 @@ namespace Task2
         public override string ToString() => $"{Name} (в очереди: {People.Count})";
     }
     }
-}

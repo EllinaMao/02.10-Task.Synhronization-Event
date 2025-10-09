@@ -23,25 +23,32 @@
 Модифікуйте додаток, зробивши зупинку не кінцевою. Це означає, що автобус може приїхати на зупинку з якоюсь кількістю пасажирів на борту.*/
         static void Main(string[] args)
         {
-            Bus bus = new Bus(175, 4);
-            BusStop stop = new BusStop("Центральная");
-
-            // добавляем людей
-            stop.People.AddRange(new[]
-            {
-    new Person("Анна", 175),
-    new Person("Иван", 175),
-    new Person("Павел", 200),
-    new Person("Ольга", 175)
-});
-
-            // подписываем остановку на событие автобуса
+            var bus = new Bus(175, 10);
+            var stop = new BusStop("Дерибасовская", true);
             bus.StopReached += stop.OnBusArrived;
 
-            // вызываем прибытие
-            bus.ArriveAtStop(stop);
+            var newPeople = Task.Run(() =>
+            {
+                while (true)
+                {
+                    stop.PeopleComing(175);
+                    Console.WriteLine($"На остановке {stop.Name} теперь {stop.People.Count} человек");
+                    Thread.Sleep(500);
+                }
+            });
+            var busMoving = Task.Run(() =>
+            {
+                while (true)
+                {
+                    Thread.Sleep(2000);
+                    bus.GoToStop(stop);
+                    bus.PrintPassengers();
+                    Console.WriteLine($"Осталось на остановке: {stop.People.Count}");
 
-
+                }
+            });
+            // Программа будет работать, пока пользователь не остановит
+            Task.WaitAll(newPeople, busMoving);
         }
     }
-}
+    }

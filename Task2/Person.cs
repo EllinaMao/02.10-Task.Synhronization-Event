@@ -30,11 +30,6 @@
             DesiredBusNumber = desiredBusNumber;
         }
 
-        public void OnBussArrived()
-        {
-
-        }
-
         public override string ToString()
         {
             return $"{Name} (ждёт автобус №{DesiredBusNumber})";

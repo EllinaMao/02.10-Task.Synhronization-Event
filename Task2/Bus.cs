@@ -24,7 +24,7 @@ namespace Task2
         public int Number { get; set; }
         public int Capacity { get; set; }
         public List<Person> PeopleInTheBus { get; set; }
-        public event EventHandler? StopReached;
+        public event EventHandler<BusStopEventArgs>? StopReached;
 
         //public Queue<IBusStopName> BusStops { get; set; }
 
@@ -51,9 +51,15 @@ namespace Task2
             return true;
         }
 
-        public void GoToNextBusStop()
+        public void GoToStop(BusStop stop)
         {
-            //to do later
+            Console.WriteLine($" Автобус {Number} подъехал к остановке {stop.Name}");
+            StopReached?.Invoke(this, new BusStopEventArgs(stop.Name));
+        }
+
+        public void PrintPassengers()
+        {
+            Console.WriteLine($"   Пассажиров в автобусе {Number}: {PeopleInTheBus.Count}");
         }
 
     }
