@@ -6,9 +6,8 @@ using System.Threading.Tasks;
 
 namespace Task2
 {
-    public class BussStop : IBussStopName
+    public interface IBusNumber
     {
-        public string Name { get; }
-        public Queue<Person> people {  get; set; }
+        int Number { get; }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Task2
 {
-    public interface IBussStopName
+    public interface IBusStopName
     {
         public string Name { get; }
     }

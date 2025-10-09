@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace Task2
 {
-    public interface IHaveEndStop
+    public interface IBusStopName
     {
-        void Stop();
+        public string Name { get; }
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Task2
 {
-    public class MyBussStop : EventArgs
+    public class MyBusStop : EventArgs
     {
         //if my buss stop - leave
         //if its end stop - also leave

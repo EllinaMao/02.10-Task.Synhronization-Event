@@ -2,61 +2,42 @@
 {
     enum Names
     {
-        Алексей,
-        Мария,
-        Дмитрий,
-        Ольга,
-        Иван,
-        Анна,
-        Сергей,
-        Елена,
-        Николай,
-        Татьяна,
-        Павел,
-        Екатерина,
-        Андрей,
-        Наталья,
-        Артём,
-        Ирина,
-        Михаил,
-        Юлия,
-        Вадим,
-        Ксения,
-        Александр,
-        Вероника,
-        Роман,
-        Алина,
-        Евгений,
-        Виктория,
-        Глеб,
-        Полина,
-        Степан,
-        София,
-        Александра,
+        Алексей, Мария, Дмитрий, Ольга, Иван, Анна,
+        Сергей, Елена, Николай, Татьяна, Павел, Екатерина,
+        Андрей, Наталья, Артём, Ирина, Михаил, Юлия,
+        Вадим, Ксения, Александр, Вероника, Роман, Алина,
+        Евгений, Виктория, Глеб, Полина, Степан, София, Александра
     }
-    
+
     public class Person
     {
-        private static Random r = new Random();
+        private static readonly Random r = new Random();
+
         public string Name { get; set; }
-        public IBussStopName BussStopToEnter { get; set; }
-        public IBussStopName BussStopToLeave { get; set; }
+        public int DesiredBusNumber { get; set; }
 
-        public Person()
+        public Person(int? desiredBuss = null)
         {
             var values = Enum.GetValues(typeof(Names));
             Name = values.GetValue(r.Next(values.Length))!.ToString()!;
-            //BussStopToLeave = //to do
-
+            desiredBuss ??= r.Next(100, 200);
+            DesiredBusNumber = desiredBuss.Value;
         }
 
-        public Person(IBussStopName bussStopEnter, IBussStopName bussStopLeave)
+        public Person(string name, int desiredBusNumber)
         {
-            var values = Enum.GetValues(typeof(Names));
-            Name = values.GetValue(r.Next(values.Length))!.ToString()!;
-            BussStopToEnter = bussStopEnter;
-            if (bussStopE)
+            Name = name;
+            DesiredBusNumber = desiredBusNumber;
         }
 
+        public void OnBussArrived()
+        {
+
+        }
+
+        public override string ToString()
+        {
+            return $"{Name} (ждёт автобус №{DesiredBusNumber})";
+        }
     }
 }
