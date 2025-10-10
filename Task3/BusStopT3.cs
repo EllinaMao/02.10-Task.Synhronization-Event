@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Task2;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Task3
 {
-    public class BusStopT3:BusStop
+    public class BusStopT3 : BusStop
     {
         public BusStopT3(string name, bool isLastStop = false) : base(name, isLastStop)
         {
@@ -27,6 +28,7 @@ namespace Task3
             {
                 peopleToBoard = People.Where(p => p.DesiredBusNumber == bus.Number).ToList();
             }
+
             foreach (Person person in peopleToBoard)
             {
                 bool entered;
@@ -43,6 +45,5 @@ namespace Task3
             }
 
         }
-
     }
 }

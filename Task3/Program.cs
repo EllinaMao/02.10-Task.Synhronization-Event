@@ -31,7 +31,6 @@ namespace Task3
                     lock (stopLock)
                     {
                         stop.RandonPeopleComing(1, 4, 175, 179);
-                    Console.WriteLine($"На остановке {stop.Name} теперь {stop.People.Count} человек");
                     Thread.Sleep(2000);
                     }
                 }
@@ -51,6 +50,7 @@ namespace Task3
                     manualPause.Reset();
                     lock (stopLock)        // блокировка доступа к списку пассажиров
                     {
+                        Console.WriteLine($"На остановке {stop.Name} - {stop.People.Count} человек");
                         bus.GoToStop(stop);
                         bus.PrintPassengers();
 

@@ -36,6 +36,11 @@ namespace Task2
         {
             Console.WriteLine($"Автобус {Number} прибыл на {stop.Name}");
             StopReached?.Invoke(this, new BusStopEventArgs(stop.Name));
+            PrintPassengers();
+        }
+        protected void OnStopReached(BusStopEventArgs e)
+        {
+            StopReached?.Invoke(this, e);
         }
 
         public bool NewPersonEntered(Person person)
@@ -63,6 +68,8 @@ namespace Task2
         {
             Console.WriteLine($"Пассажиров в автобусе {Number}: {PeopleInTheBus.Count}");
         }
+
+
 
     }
 }
