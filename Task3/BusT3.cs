@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Task2;
 
-namespace Task2
+namespace Task3
 {
-    public interface IBusStopName
+    public class BusT3:Bus
     {
-        public string Name { get; }
     }
 }

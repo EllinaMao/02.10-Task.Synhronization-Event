@@ -15,40 +15,48 @@
         Наприклад, автобус номер 175. 
         Використовуйте механізм потоків і подій. 
         Якщо вам необхідно, використовуйте й інші механізми синхронізації
-
-Завдання 3
-Додайте можливість роботи автобусів із різними номерами. Кожен пасажир приходить на зупинку з бажанням сісти в автобус певного номера. Якщо приходить автобус іншого номера, пасажир залишається на зупинці.
-
-Завдання 4
-Модифікуйте додаток, зробивши зупинку не кінцевою. Це означає, що автобус може приїхати на зупинку з якоюсь кількістю пасажирів на борту.*/
+*/
         static void Main(string[] args)
         {
-            var bus = new Bus(175, 10);
+            Console.WriteLine("Нажмите любую кнопку что бы остановить работу\n\n\n");
+            /*ОЧЕНЬ ЗАБИТАЯ ОСТАНОВОЧКА*/
             var stop = new BusStop("Дерибасовская", true);
-            bus.StopReached += stop.OnBusArrived;
+            var cts = new CancellationTokenSource();
+            var token = cts.Token;
 
-            var newPeople = Task.Run(() =>
+            // Поток добавления людей
+            var peopleTask = Task.Run(() =>
             {
-                while (true)
+                while (!token.IsCancellationRequested)
                 {
-                    stop.PeopleComing(175);
+                    stop.PeopleComing(1, 50);
                     Console.WriteLine($"На остановке {stop.Name} теперь {stop.People.Count} человек");
-                    Thread.Sleep(500);
+                    Thread.Sleep(1000);
                 }
-            });
-            var busMoving = Task.Run(() =>
+            }, token);
+
+            // Поток движения автобусов
+            var busTask = Task.Run(() =>
             {
-                while (true)
+                while (!token.IsCancellationRequested)
                 {
+                    var bus = new Bus(175, 50);
+                    bus.StopReached += stop.OnBusArrived;
                     Thread.Sleep(2000);
                     bus.GoToStop(stop);
                     bus.PrintPassengers();
                     Console.WriteLine($"Осталось на остановке: {stop.People.Count}");
-
+                    Console.WriteLine("=========================================");
                 }
-            });
-            // Программа будет работать, пока пользователь не остановит
-            Task.WaitAll(newPeople, busMoving);
+            }, token);
+
+            Console.ReadKey();
+            cts.Cancel();
+            // Дожидаемся завершения задач
+            Task.WaitAll(peopleTask, busTask);
+
+            Console.WriteLine("\nСимуляция остановлена.");
+            cts.Dispose();
         }
     }
-    }
+}

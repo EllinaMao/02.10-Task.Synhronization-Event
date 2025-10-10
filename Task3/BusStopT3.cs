@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Task2;
 
-namespace Task2
+namespace Task3
 {
-    public class MyBusStop : EventArgs
+    public class BusStopT3:BusStop
     {
-        //if my buss stop - leave
-        //if its end stop - also leave
     }
 }
