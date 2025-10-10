@@ -7,7 +7,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task1", "Task1\Task1.csproj
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task2", "Task2\Task2.csproj", "{CBB84760-6FAC-476C-8071-43E31A073BA8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task3TempHolder", "Task3\Task3TempHolder.csproj", "{6412BAF3-2694-4A40-A556-859BDFCBA89E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task3", "Task3\Task3.csproj", "{6412BAF3-2694-4A40-A556-859BDFCBA89E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Task4", "Task4\Task4.csproj", "{7940264B-4F9A-4C92-ADCE-0B41544AB97B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +29,10 @@ Global
 		{6412BAF3-2694-4A40-A556-859BDFCBA89E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6412BAF3-2694-4A40-A556-859BDFCBA89E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6412BAF3-2694-4A40-A556-859BDFCBA89E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7940264B-4F9A-4C92-ADCE-0B41544AB97B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7940264B-4F9A-4C92-ADCE-0B41544AB97B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7940264B-4F9A-4C92-ADCE-0B41544AB97B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7940264B-4F9A-4C92-ADCE-0B41544AB97B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
