@@ -21,21 +21,24 @@ namespace Task2
             IsLastStop = isLastStop;
         }
 
-        public void PeopleComing(int min, int max, int? bus = null)
+        public void RandonPeopleComing(int min, int max, int minBuss = 100, int maxBuss = 200)
         {
             int count = r.Next(min, max);
             var new_person = new List<Person>();
-            for (int i = 0; i < count; i++)
-            {
-                new_person.Add(new Person(bus));
-            }
             lock (_peopleLock)
             {
+                for (int i = 0; i < count; i++)
+                {
+                    var people = new Person();
+                    people.GerenateRandomPerson(minBuss, maxBuss);
+                    new_person.Add(people);
+                }
                 People.AddRange(new_person);
+                Console.WriteLine($"На остановку пришли люди - {count}"); 
             }
         }
 
-        public void OnBusArrived(object? sender, BusStopEventArgs e)
+        public virtual void OnBusArrived(object? sender, BusStopEventArgs e)
         {
             if (sender is Bus bus)
                 BussArrived(bus);
@@ -65,9 +68,6 @@ namespace Task2
                 }
             }
 
-            Console.WriteLine($"\n=== Остановка {Name} ===");
-            Console.WriteLine($"Всего людей на остановке: {People.Count}");
-            Console.WriteLine($"Автобус {bus.Number} приехал!\n");
 
         }
 

@@ -27,7 +27,7 @@ namespace Task2
         public event EventHandler<BusStopEventArgs>? StopReached;
         protected readonly object lockPeople_ = new object();
 
-        public Bus(int number, int capacity)
+        public Bus(int number = 0, int capacity = 0)
         {
             Number = number;
             Capacity = capacity;
@@ -44,9 +44,9 @@ namespace Task2
             {
                 return false;
             }
+
             lock(lockPeople_)
             {
-
             PeopleInTheBus.Add(person);
             }
 
@@ -61,7 +61,7 @@ namespace Task2
 
         public void PrintPassengers()
         {
-            Console.WriteLine($"   Пассажиров в автобусе {Number}: {PeopleInTheBus.Count}");
+            Console.WriteLine($"Пассажиров в автобусе {Number}: {PeopleInTheBus.Count}");
         }
 
     }

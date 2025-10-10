@@ -23,15 +23,21 @@
             var stop = new BusStop("Дерибасовская", true);
             var cts = new CancellationTokenSource();
             var token = cts.Token;
+            object stopLock = new object();
+            var manualPause = new ManualResetEvent(true); // true = изначально не блокирует
+
 
             // Поток добавления людей
             var peopleTask = Task.Run(() =>
             {
                 while (!token.IsCancellationRequested)
                 {
-                    stop.PeopleComing(1, 15);
-                    Console.WriteLine($"На остановке {stop.Name} теперь {stop.People.Count} человек");
-                    Thread.Sleep(1000);
+                    manualPause.WaitOne(); // ждём пока не разрешено
+                    lock (stopLock)
+                    {
+                        stop.RandonPeopleComing(1, 4);
+                        Thread.Sleep(2000);
+                    }
                 }
             }, token);
 
@@ -40,13 +46,23 @@
             {
                 while (!token.IsCancellationRequested)
                 {
+
                     var bus = new Bus(175, 15);
                     bus.StopReached += stop.OnBusArrived;
-                    Thread.Sleep(2000);
-                    bus.GoToStop(stop);
-                    bus.PrintPassengers();
-                    Console.WriteLine($"Осталось на остановке: {stop.People.Count}");
-                    Console.WriteLine("=========================================");
+
+                    manualPause.Reset();
+                    lock (stopLock)        // блокировка доступа к списку пассажиров
+                    {
+                        Console.WriteLine($"На остановке {stop.Name} людей - {stop.People.Count}");
+                        bus.GoToStop(stop);
+                        bus.PrintPassengers();
+
+                        Console.WriteLine($"Осталось на остановке: {stop.People.Count}");
+                        Console.WriteLine("=========================================");
+                    }
+                    manualPause.Set(); // возобновление добавления людей
+
+                    Thread.Sleep(3000);
                 }
             }, token);
 
