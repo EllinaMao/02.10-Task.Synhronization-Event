@@ -9,5 +9,7 @@ namespace Task3
 {
     public class BusStopT3:BusStop
     {
+        /*            var people = People.Where(p => p.DesiredBusNumber == bus.Number).ToList();
+            Console.WriteLine($"{Name}: людей на остановке — {People.Count} (ждут {bus.Number}: {people.Count})");*/
     }
 }

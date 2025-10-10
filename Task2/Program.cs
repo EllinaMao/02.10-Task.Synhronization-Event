@@ -29,7 +29,7 @@
             {
                 while (!token.IsCancellationRequested)
                 {
-                    stop.PeopleComing(1, 50);
+                    stop.PeopleComing(1, 15);
                     Console.WriteLine($"На остановке {stop.Name} теперь {stop.People.Count} человек");
                     Thread.Sleep(1000);
                 }
@@ -40,7 +40,7 @@
             {
                 while (!token.IsCancellationRequested)
                 {
-                    var bus = new Bus(175, 50);
+                    var bus = new Bus(175, 15);
                     bus.StopReached += stop.OnBusArrived;
                     Thread.Sleep(2000);
                     bus.GoToStop(stop);

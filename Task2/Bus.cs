@@ -23,16 +23,14 @@ namespace Task2
     {
         public int Number { get; set; }
         public int Capacity { get; set; }
-        public List<Person> PeopleInTheBus { get; set; }
+        public List<Person> PeopleInTheBus { get; set; } = new List<Person>();
         public event EventHandler<BusStopEventArgs>? StopReached;
-
-        //public Queue<IBusStopName> BusStops { get; set; }
+        protected readonly object lockPeople_ = new object();
 
         public Bus(int number, int capacity)
         {
             Number = number;
             Capacity = capacity;
-            PeopleInTheBus = new List<Person>();
         }
         public void ArriveAtStop(BusStop stop)
         {
@@ -46,7 +44,11 @@ namespace Task2
             {
                 return false;
             }
+            lock(lockPeople_)
+            {
+
             PeopleInTheBus.Add(person);
+            }
 
             return true;
         }
