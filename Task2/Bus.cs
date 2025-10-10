@@ -23,16 +23,14 @@ namespace Task2
     {
         public int Number { get; set; }
         public int Capacity { get; set; }
-        public List<Person> PeopleInTheBus { get; set; }
+        public List<Person> PeopleInTheBus { get; set; } = new List<Person>();
         public event EventHandler<BusStopEventArgs>? StopReached;
+        protected readonly object lockPeople_ = new object();
 
-        //public Queue<IBusStopName> BusStops { get; set; }
-
-        public Bus(int number, int capacity)
+        public Bus(int number = 0, int capacity = 0)
         {
             Number = number;
             Capacity = capacity;
-            PeopleInTheBus = new List<Person>();
         }
         public void ArriveAtStop(BusStop stop)
         {
@@ -46,7 +44,11 @@ namespace Task2
             {
                 return false;
             }
+
+            lock(lockPeople_)
+            {
             PeopleInTheBus.Add(person);
+            }
 
             return true;
         }
@@ -59,7 +61,7 @@ namespace Task2
 
         public void PrintPassengers()
         {
-            Console.WriteLine($"   Пассажиров в автобусе {Number}: {PeopleInTheBus.Count}");
+            Console.WriteLine($"Пассажиров в автобусе {Number}: {PeopleInTheBus.Count}");
         }
 
     }

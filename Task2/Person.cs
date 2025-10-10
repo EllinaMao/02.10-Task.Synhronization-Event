@@ -12,22 +12,24 @@
     public class Person
     {
         private static readonly Random r = new Random();
-
         public string Name { get; set; }
         public int DesiredBusNumber { get; set; }
 
-        public Person(int? desiredBuss = null)
+        public Person()
         {
             var values = Enum.GetValues(typeof(Names));
             Name = values.GetValue(r.Next(values.Length))!.ToString()!;
-            desiredBuss ??= r.Next(100, 200);
-            DesiredBusNumber = desiredBuss.Value;
+            DesiredBusNumber = 0;
         }
-
-        public Person(string name, int desiredBusNumber)
+        public Person(string name, int desiredBuss)
         {
             Name = name;
-            DesiredBusNumber = desiredBusNumber;
+            DesiredBusNumber = desiredBuss;
+        }
+        public void GerenateRandomPerson(int min, int max)
+        {
+            var desiredBuss = r.Next(min, max);
+            DesiredBusNumber = desiredBuss;
         }
 
         public override string ToString()
