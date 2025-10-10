@@ -57,7 +57,7 @@ namespace Task4AddingRoute
 
             var busTask = Task.Run(() =>
             {
-                while (!token.IsCancellationRequested)//
+                while (!token.IsCancellationRequested)
                 {
                     foreach (var bus in busList)
                     {
