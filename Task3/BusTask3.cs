@@ -5,8 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Task2;
 
-namespace Task3TempHolder
-{
+namespace Task3 { 
     public class BusTask3:Bus
     {
         private static Random r = new Random();

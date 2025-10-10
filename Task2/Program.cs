@@ -21,20 +21,24 @@
             Console.WriteLine("Нажмите любую кнопку что бы остановить работу\n\n\n");
             /*ОЧЕНЬ ЗАБИТАЯ ОСТАНОВОЧКА*/
             var stop = new BusStop("Дерибасовская", true);
-            var newPeople = Task.Run(() =>
+            var cts = new CancellationTokenSource();
+            var token = cts.Token;
+
+            // Поток добавления людей
+            var peopleTask = Task.Run(() =>
             {
-                while (true)
+                while (!token.IsCancellationRequested)
                 {
-                    /*Внутри конструктора человека рандомный генератор*/
-                    stop.PeopleComing(175, 1, 50);
+                    stop.PeopleComing(1, 50);
                     Console.WriteLine($"На остановке {stop.Name} теперь {stop.People.Count} человек");
                     Thread.Sleep(1000);
                 }
-            });
-        /*БЕСКОНЕЧНЫЙ АВТОБУС ПО МАРШТУРУ ПОЕХАЛ*/
-            var busMoving = Task.Run(() =>
+            }, token);
+
+            // Поток движения автобусов
+            var busTask = Task.Run(() =>
             {
-                while (true)
+                while (!token.IsCancellationRequested)
                 {
                     var bus = new Bus(175, 50);
                     bus.StopReached += stop.OnBusArrived;
@@ -42,10 +46,17 @@
                     bus.GoToStop(stop);
                     bus.PrintPassengers();
                     Console.WriteLine($"Осталось на остановке: {stop.People.Count}");
-
+                    Console.WriteLine("=========================================");
                 }
-            });
-            Console.ReadLine();
+            }, token);
+
+            // Ждем нажатие клавиши
+            Console.ReadKey();
+            cts.Cancel(); // останавливаем все потоки
+            Console.WriteLine("\nСимуляция остановлена.");
+
+            // Дожидаемся завершения задач
+            Task.WaitAll(peopleTask, busTask);
         }
     }
-    }
+}

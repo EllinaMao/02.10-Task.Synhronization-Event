@@ -8,11 +8,12 @@ namespace Task2
 {
     public class BusStop : IBusStopName
     {
-        private readonly Random r = new Random();
+        protected readonly Random r = new Random();
         public string Name { get; }
         public List<Person> People { get; set; }
         public bool IsLastStop { get; set; }
 
+        private readonly object _peopleLock = new object();
         public BusStop(string name, bool isLastStop = false)
         {
             Name = name;
@@ -20,14 +21,20 @@ namespace Task2
             IsLastStop = isLastStop;
         }
 
-        public void PeopleComing(int? bus = null, int min = 1, int max = 10)
+        public virtual void PeopleComing(int min, int max)
         {
             int count = r.Next(min, max);
+            var newPeople = new List<Person>();
+
             for (int i = 0; i < count; i++)
             {
                 var person = new Person();
-                person.randomPerson(bus);
-                People.Add(person);
+                person.randomPerson(min, max);
+                newPeople.Add(person);
+            }
+            lock (_peopleLock)
+            {
+                People.AddRange(newPeople);
             }
         }
         public void OnBusArrived(object? sender, BusStopEventArgs e)
@@ -36,17 +43,23 @@ namespace Task2
                 BussArrived(bus);
         }
 
-        public void BussArrived(Bus bus)
+        public virtual void BussArrived(Bus bus)
         {
-            var people = People.Where(p => p.DesiredBusNumber == bus.Number).ToList();
-            Console.WriteLine($"{Name}: людей на остановке — {People.Count} (ждут {bus.Number}: {people.Count})");
+            var people = People.ToList();
+            Console.WriteLine($"Автобус {bus.Number} подъехал к остановке {Name}");
+            Console.WriteLine($"{Name}: людей на остановке — {People.Count}");
+
+            int boardedCount = 0;
 
             foreach (var person in people)
             {
                 if (bus.NewPersonEntered(person))
                 {
-                    //Console.WriteLine($"{person.Name} сел в автобус {bus.Number}");
-                    People.Remove(person);
+                    lock (_peopleLock)
+                    {
+                        People.Remove(person);
+                        boardedCount++;
+                    }
                 }
                 else
                 {
@@ -55,9 +68,10 @@ namespace Task2
                 }
             }
 
-            Console.WriteLine($"На остановке осталось {People.Count} человек.");
+            Console.WriteLine($"Посадилось: {boardedCount} человек");
+            Console.WriteLine($"Осталось на остановке: {People.Count}");
         }
 
         public override string ToString() => $"{Name} (в очереди: {People.Count})";
     }
-    }
+}
