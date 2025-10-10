@@ -27,13 +27,19 @@ namespace Task2
         public event EventHandler<BusStopEventArgs>? StopReached;
 
         //public Queue<IBusStopName> BusStops { get; set; }
-
+        public Bus()
+        {
+            Number = 0;
+            Capacity = 0;
+            PeopleInTheBus = new List<Person>();
+        }
         public Bus(int number, int capacity)
         {
             Number = number;
             Capacity = capacity;
             PeopleInTheBus = new List<Person>();
         }
+        
         public void ArriveAtStop(BusStop stop)
         {
             Console.WriteLine($"Автобус {Number} прибыл на {stop.Name}");

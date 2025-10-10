@@ -16,14 +16,18 @@
         public string Name { get; set; }
         public int DesiredBusNumber { get; set; }
 
-        public Person(int? desiredBuss = null)
+        public Person()
+        {
+            Name = string.Empty;
+            DesiredBusNumber = 0;
+        }
+        public void randomPerson(int? desiredBuss = null, int min = 100, int max = 200)
         {
             var values = Enum.GetValues(typeof(Names));
             Name = values.GetValue(r.Next(values.Length))!.ToString()!;
-            desiredBuss ??= r.Next(100, 200);
+            desiredBuss ??= r.Next(min, max);
             DesiredBusNumber = desiredBuss.Value;
         }
-
         public Person(string name, int desiredBusNumber)
         {
             Name = name;

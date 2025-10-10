@@ -20,11 +20,15 @@ namespace Task2
             IsLastStop = isLastStop;
         }
 
-        public void PeopleComing(int? bus = null)
+        public void PeopleComing(int? bus = null, int min = 1, int max = 10)
         {
-            int count = r.Next(1, 4);
+            int count = r.Next(min, max);
             for (int i = 0; i < count; i++)
-                People.Add(new Person(bus));
+            {
+                var person = new Person();
+                person.randomPerson(bus);
+                People.Add(person);
+            }
         }
         public void OnBusArrived(object? sender, BusStopEventArgs e)
         {
@@ -41,7 +45,7 @@ namespace Task2
             {
                 if (bus.NewPersonEntered(person))
                 {
-                    Console.WriteLine($"{person.Name} сел в автобус {bus.Number}");
+                    //Console.WriteLine($"{person.Name} сел в автобус {bus.Number}");
                     People.Remove(person);
                 }
                 else
